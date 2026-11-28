@@ -9,350 +9,293 @@
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    scroll-behavior:smooth;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
 }
 
 body{
-    font-family:Arial,sans-serif;
-    background:#f8f8f1;
-    color:#263b2d;
+ font-family:Arial,sans-serif;
+ background:#f8f8f1;
+ color:#294b32;
 }
 
 header{
-    position:sticky;
-    top:0;
-    z-index:100;
-    background:rgba(248,248,241,.96);
-    backdrop-filter:blur(12px);
-    padding:18px 7%;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    box-shadow:0 3px 15px #0000000b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 7%;
+ background:#f8f8f1;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 3px 15px #0000000b;
 }
 
 .logo{
-    font-size:24px;
-    font-weight:bold;
-    color:#315d3c;
+ font-size:25px;
+ font-weight:bold;
+ color:#315d3c;
 }
 
-.logo span{
-    color:#bd9860;
-}
+.logo span{color:#bd9860}
 
 nav{
-    display:flex;
-    gap:25px;
+ display:flex;
+ gap:25px;
 }
 
-nav a{
-    text-decoration:none;
-    color:#354b39;
-    font-size:14px;
-    font-weight:600;
-    transition:.3s;
+nav button{
+ background:none;
+ border:none;
+ cursor:pointer;
+ font-weight:bold;
+ color:#354b39;
+ font-size:14px;
 }
 
-nav a:hover{
-    color:#b18b52;
+nav button:hover{color:#bd9860}
+
+.page{
+ display:none;
+ animation:fade .5s ease;
 }
 
-.menu-btn{
-    display:none;
-    font-size:25px;
-    cursor:pointer;
+.page.active{display:block}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 .hero{
-    min-height:85vh;
-    padding:80px 8%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    background:
-    radial-gradient(circle at top right,#e5eadb,transparent 45%),
-    #f8f8f1;
-}
-
-.hero-content{
-    max-width:800px;
-    animation:fadeUp 1s ease;
-}
-
-.small-title{
-    color:#a78753;
-    letter-spacing:4px;
-    font-size:12px;
-    font-weight:bold;
+ min-height:80vh;
+ padding:80px 8%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ background:radial-gradient(circle at top right,#e5eadb,transparent 45%),#f8f8f1;
 }
 
 .hero h1{
-    font-size:clamp(38px,7vw,76px);
-    margin:25px 0;
-    line-height:1.1;
-    color:#294b32;
+ font:clamp(40px,7vw,75px) Georgia,serif;
+ margin:25px 0;
 }
 
 .hero p{
-    color:#687468;
-    line-height:1.8;
-    font-size:16px;
-    max-width:600px;
-    margin:auto;
+ max-width:600px;
+ margin:auto;
+ line-height:1.8;
+ color:#687468;
 }
 
-.main-btn{
-    display:inline-block;
-    margin-top:30px;
-    padding:15px 30px;
-    background:#315d3c;
-    color:white;
-    text-decoration:none;
-    border-radius:30px;
-    transition:.3s;
-    font-weight:bold;
+.btn{
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 28px;
+ border:0;
+ border-radius:30px;
+ background:#315d3c;
+ color:white;
+ text-decoration:none;
+ cursor:pointer;
+ font-weight:bold;
 }
 
-.main-btn:hover{
-    background:#bd9860;
-    transform:translateY(-4px);
+.btn:hover{background:#bd9860}
+
+.section{
+ padding:75px 8%;
+ text-align:center;
 }
 
-section{
-    padding:85px 8%;
+.section h2{
+ font:36px Georgia,serif;
+ margin:15px 0;
 }
 
-.section-heading{
-    text-align:center;
-    margin-bottom:45px;
+.section p{
+ color:#778176;
+ line-height:1.7;
 }
-
-.section-heading small{
-    color:#b18b52;
-    letter-spacing:3px;
-    font-weight:bold;
-}
-
-.section-heading h2{
-    font-size:36px;
-    color:#294b32;
-    margin-top:12px;
-}
-
-.section-heading p{
-    margin-top:12px;
-    color:#788176;
-    line-height:1.7;
-}
-
-.services{
-    background:#fff;
-}
-
-.service-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-.service{
-    padding:35px 25px;
-    background:#f8f8f1;
-    border-radius:18px;
-    text-align:center;
-    border:1px solid #e7e8dc;
-    transition:.3s;
-}
-
-.service:hover{
-    transform:translateY(-7px);
-    box-shadow:0 12px 30px #0000000c;
-}
-
-.service .emoji{
-    font-size:35px;
-}
-
-.service h3{
-    margin:18px 0 10px;
-    color:#315d3c;
-}
-
-.service p{
-    color:#778076;
-    line-height:1.7;
-    font-size:14px;
-}
-
-/* CUSTOMERS SECTION */
 
 .customers{
-    background:#f0f3e9;
-}
-
-.customer-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,320px));
-    justify-content:center;
-    gap:25px;
+ background:#f0f3e9;
+ min-height:75vh;
 }
 
 .customer-card{
-    background:#fff;
-    border:1px solid #e5e5d9;
-    border-radius:20px;
-    overflow:hidden;
-    transition:.35s;
-    box-shadow:0 8px 25px #00000008;
-}
-
-.customer-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px #00000015;
+ max-width:340px;
+ margin:35px auto;
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 10px 30px #00000010;
 }
 
 .customer-cover{
-    height:190px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    flex-direction:column;
-    background:linear-gradient(135deg,#f8e9d9,#fff8ed,#ead9c4);
-    color:#743d3d;
-    text-align:center;
+ background:linear-gradient(135deg,#f8e9d9,#fff8ed,#ead9c4);
+ padding:35px 15px;
+ border-radius:15px;
+ color:#743d3d;
 }
 
-.customer-cover .heart{
-    font-size:42px;
-}
+.customer-cover .heart{font-size:40px}
 
 .customer-cover h3{
-    font-family:Georgia,serif;
-    font-size:27px;
-    margin-top:10px;
+ font:27px Georgia,serif;
+ margin-top:10px;
 }
 
-.customer-info{
-    padding:25px;
-    text-align:center;
+.customer-card h2{
+ font-size:22px;
+ margin:20px 0 10px;
 }
 
-.customer-info h3{
-    color:#315d3c;
-    font-size:22px;
+.customer-card p{
+ font-size:14px;
+ color:#777;
+ line-height:1.7;
 }
 
-.customer-info p{
-    color:#85877e;
-    font-size:13px;
-    margin:10px 0 20px;
+.customer-card button{
+ width:100%;
+ margin-top:20px;
+ padding:14px;
+ border:0;
+ border-radius:30px;
+ background:#315d3c;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.open-btn{
-    display:block;
-    padding:13px 20px;
-    text-decoration:none;
-    background:#315d3c;
-    color:#fff;
-    border-radius:30px;
-    font-weight:bold;
-    transition:.3s;
+.customer-card button:hover{background:#bd9860}
+
+.back-btn{
+ margin:20px;
+ padding:12px 22px;
+ border:1px solid #ddd;
+ border-radius:30px;
+ background:white;
+ cursor:pointer;
 }
 
-.open-btn:hover{
-    background:#bd9860;
+/* GARIMA INVITATION PAGE */
+
+#garimaPage{
+ background:#fff8ef;
+ min-height:100vh;
+ color:#641d2b;
+ font-family:Georgia,serif;
 }
 
-/* CONTACT */
-
-.contact{
-    text-align:center;
-    background:#fff;
+.invitation-top{
+ text-align:center;
+ padding:35px 15px;
 }
 
-.contact p{
-    color:#778176;
-    line-height:1.8;
-    margin-top:15px;
+.invitation-top .small{
+ letter-spacing:4px;
+ font-size:11px;
+ color:#a67b50;
+}
+
+.invitation-top h1{
+ font-size:clamp(35px,7vw,65px);
+ margin:20px 0;
+}
+
+.invitation-top p{
+ line-height:1.8;
+ color:#78545a;
+}
+
+.invitation-panel{
+ max-width:750px;
+ margin:20px auto 60px;
+ padding:35px 25px;
+ border:2px solid #c9a46b;
+ outline:1px solid #e6d4b5;
+ outline-offset:7px;
+ text-align:center;
+ background:#fffdf8;
+}
+
+.invitation-panel h2{
+ font-size:35px;
+ margin:20px 0;
+}
+
+.invitation-panel h3{
+ font-size:23px;
+ margin:20px 0;
+}
+
+.invitation-panel p{
+ line-height:1.9;
+ color:#76565a;
+}
+
+.invitation-events{
+ margin:25px 0;
+ padding:20px;
+ background:#fbf0e8;
+ border-radius:12px;
+}
+
+.invitation-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:25px;
+}
+
+.invitation-actions a{
+ text-decoration:none;
+ background:#641d2b;
+ color:white;
+ padding:13px 18px;
+ border-radius:25px;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+}
+
+#petals{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:5;
+}
+
+.petal{
+ position:absolute;
+ top:-30px;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
 }
 
 footer{
-    background:#294b32;
-    color:white;
-    padding:35px 8%;
-    text-align:center;
+ background:#294b32;
+ color:white;
+ text-align:center;
+ padding:30px;
 }
 
-footer p{
-    font-size:13px;
-    color:#dce5d8;
-    margin-top:10px;
-}
-
-footer a{
-    color:#e4c38f;
-    text-decoration:none;
-}
-
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(25px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-@media(max-width:750px){
-
-    header{
-        padding:16px 5%;
-    }
-
-    .menu-btn{
-        display:block;
-    }
-
-    nav{
-        display:none;
-        position:absolute;
-        top:65px;
-        left:0;
-        width:100%;
-        padding:25px;
-        background:#f8f8f1;
-        flex-direction:column;
-        gap:22px;
-        box-shadow:0 10px 15px #0000000b;
-    }
-
-    nav.active{
-        display:flex;
-    }
-
-    .hero{
-        min-height:75vh;
-        padding:60px 7%;
-    }
-
-    section{
-        padding:65px 6%;
-    }
-
-    .service-grid{
-        grid-template-columns:1fr;
-    }
-
-    .section-heading h2{
-        font-size:29px;
-    }
+@media(max-width:650px){
+ header{padding:17px 5%}
+ nav{gap:12px}
+ nav button{font-size:12px}
+ .section{padding:55px 6%}
+ .invitation-panel{margin:20px 15px 50px;padding:25px 15px}
 }
 </style>
 </head>
@@ -360,178 +303,205 @@ footer a{
 <body>
 
 <header>
-    <div class="logo">WeLove<span>Kosi</span></div>
-
-    <div class="menu-btn" id="menuBtn">☰</div>
-
-    <nav id="navigation">
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#customers">Customers</a>
-        <a href="#contact">Contact</a>
-    </nav>
+ <div class="logo">WeLove<span>Kosi</span></div>
+ <nav>
+  <button onclick="showPage('homePage')">Home</button>
+  <button onclick="showPage('customersPage')">Customers</button>
+ </nav>
 </header>
 
-<!-- HOME -->
+<!-- HOME PAGE -->
 
-<section class="hero" id="home">
-    <div class="hero-content">
+<main id="homePage" class="page active">
 
-        <div class="small-title">
-            WELOVEKOSI PRESENTS
-        </div>
+ <section class="hero">
+  <div>
+   <p style="letter-spacing:4px;color:#ad8952;font-weight:bold">
+    WELOVEKOSI PRESENTS
+   </p>
 
-        <h1>Make Your Wedding<br>Memorable Forever</h1>
+   <h1>Make Your Wedding<br>Memorable Forever</h1>
 
-        <p>
-            Premium digital wedding invitations,
-            creative animated wedding cards and
-            beautiful video invitations.
-            Make your special moments unforgettable.
-        </p>
+   <p>
+    Premium digital wedding invitations,
+    creative animated wedding cards and
+    beautiful video invitations.
+   </p>
 
-        <a href="#customers" class="main-btn">
-            Explore Invitations →
-        </a>
+   <button class="btn" onclick="showPage('customersPage')">
+    Explore Customers →
+   </button>
+  </div>
+ </section>
 
-    </div>
-</section>
+ <section class="section">
+  <h2>Our Services</h2>
+  <p>Digital Invitations · Video Invitations · Animated Cards</p>
+ </section>
 
-<!-- SERVICES -->
+</main>
 
-<section class="services" id="services">
+<!-- CUSTOMERS PAGE -->
 
-    <div class="section-heading">
-        <small>WHAT WE CREATE</small>
-        <h2>Our Services</h2>
-        <p>Creative invitations for your special occasions.</p>
-    </div>
+<main id="customersPage" class="page">
 
-    <div class="service-grid">
+ <section class="section customers">
 
-        <div class="service">
-            <div class="emoji">💌</div>
-            <h3>Digital Invitations</h3>
-            <p>Beautiful online wedding invitation websites.</p>
-        </div>
+  <p style="letter-spacing:3px;color:#ad8952">
+   WELOVEKOSI CLIENTS
+  </p>
 
-        <div class="service">
-            <div class="emoji">🎬</div>
-            <h3>Video Invitations</h3>
-            <p>Creative wedding invitation videos.</p>
-        </div>
+  <h2>Our Customers</h2>
 
-        <div class="service">
-            <div class="emoji">✨</div>
-            <h3>Animated Cards</h3>
-            <p>Interactive invitations with beautiful animations.</p>
-        </div>
+  <p>Choose a customer to open their wedding invitation.</p>
 
-    </div>
-</section>
+  <div class="customer-card">
 
-<!-- CUSTOMERS -->
+   <div class="customer-cover">
+    <div class="heart">♥</div>
+    <h3>Garima & Mohit</h3>
+    <p>Wedding Invitation</p>
+   </div>
 
-<section class="customers" id="customers">
+   <h2>Garima ❤️ Mohit</h2>
 
-    <div class="section-heading">
-        <small>OUR HAPPY CUSTOMERS</small>
-        <h2>Customer Invitations</h2>
-        <p>
-            Explore the wedding invitations created
-            by WeLoveKosi.
-        </p>
-    </div>
+   <p>Personal wedding invitation created by WeLoveKosi.</p>
 
-    <div class="customer-grid">
+   <button onclick="showPage('garimaPage')">
+    Garima — Open Invitation ↗
+   </button>
 
-        <!-- GARIMA CUSTOMER -->
+  </div>
 
-        <div class="customer-card">
+ </section>
 
-            <div class="customer-cover">
-                <div class="heart">♥</div>
-                <h3>Garima & Mohit</h3>
-                <p>Wedding Invitation</p>
-            </div>
+</main>
 
-            <div class="customer-info">
+<!-- GARIMA WEDDING INVITATION -->
 
-                <h3>Garima ❤️ Mohit</h3>
+<main id="garimaPage" class="page">
 
-                <p>
-                    A beautiful wedding invitation
-                    created by WeLoveKosi.
-                </p>
+ <div id="petals"></div>
 
-                <a
-                    href="garima.html"
-                    class="open-btn"
-                    target="_blank"
-                    rel="noopener"
-                >
-                    Open Invitation ↗
-                </a>
+ <button class="back-btn" onclick="showPage('customersPage')">
+  ← Back to Customers
+ </button>
 
-            </div>
-        </div>
+ <div class="invitation-top">
 
-        <!-- FUTURE CUSTOMER CARDS CAN BE ADDED HERE -->
+  <p class="small">THE WEDDING INVITATION</p>
 
-    </div>
+  <h1>Garima ❤️ Mohit</h1>
 
-</section>
+  <p>
+   Together with their families,<br>
+   invite you to celebrate their wedding.
+  </p>
 
-<!-- CONTACT -->
+ </div>
 
-<section class="contact" id="contact">
+ <div class="invitation-panel">
 
-    <div class="section-heading">
-        <small>LET'S CREATE SOMETHING SPECIAL</small>
-        <h2>Book Your Invitation</h2>
+  <p>WITH LOVE AND BLESSINGS</p>
 
-        <p>
-            Want your own digital wedding invitation?
-            Contact WeLoveKosi.
-        </p>
+  <h2>Garima</h2>
 
-        <a
-            href="https://www.instagram.com/we_love_kosi/"
-            target="_blank"
-            rel="noopener"
-            class="main-btn"
-        >
-            <span>Instagram</span> @we_love_kosi
-        </a>
+  <p>With</p>
 
-    </div>
+  <h2>Mohit</h2>
 
-</section>
+  <div class="invitation-events">
+
+   <h3>Wedding Celebration</h3>
+
+   <p>
+    We request the pleasure of your company
+    on our special day.
+   </p>
+
+   <h3>Wedding Date</h3>
+
+   <p>YOUR ORIGINAL WEDDING DATE HERE</p>
+
+   <h3>Venue</h3>
+
+   <p>YOUR ORIGINAL VENUE HERE</p>
+
+  </div>
+
+  <div class="invitation-actions">
+
+   <a href="https://maps.app.goo.gl/CkYmtB71Hudtfhyy5?g_st=ac"
+      target="_blank">
+    View Location
+   </a>
+
+   <a href="https://www.instagram.com/we_love_kosi/"
+      target="_blank">
+    WeLoveKosi
+   </a>
+
+  </div>
+
+  <p style="margin-top:30px;font-size:13px">
+   Made with ❤️ by WeLoveKosi
+  </p>
+
+ </div>
+
+</main>
 
 <footer>
-    <h3>WeLoveKosi</h3>
-    <p>Creating beautiful memories, one invitation at a time.</p>
-    <p>© 2026 WeLoveKosi. All Rights Reserved.</p>
-    <p>
-        <a href="https://www.instagram.com/we_love_kosi/">
-            Follow us on Instagram
-        </a>
-    </p>
+ <h3>WeLoveKosi</h3>
+ <p>Creating beautiful memories, one invitation at a time.</p>
+ <p>© 2026 WeLoveKosi</p>
 </footer>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navigation = document.getElementById("navigation");
 
-menuBtn.addEventListener("click", function(){
-    navigation.classList.toggle("active");
-});
+function showPage(pageId){
 
-document.querySelectorAll("#navigation a").forEach(function(link){
-    link.addEventListener("click",function(){
-        navigation.classList.remove("active");
-    });
-});
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ document.getElementById(pageId).classList.add("active");
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+ if(pageId==="garimaPage"){
+  createPetals();
+ }
+
+}
+
+function createPetals(){
+
+ const container=document.getElementById("petals");
+
+ if(container.children.length>0)return;
+
+ for(let i=0;i<20;i++){
+
+  const petal=document.createElement("div");
+
+  petal.className="petal";
+  petal.innerHTML="🌸";
+
+  petal.style.left=Math.random()*100+"%";
+  petal.style.animationDuration=(5+Math.random()*7)+"s";
+  petal.style.animationDelay=Math.random()*5+"s";
+  petal.style.fontSize=(12+Math.random()*15)+"px";
+
+  container.appendChild(petal);
+
+ }
+
+}
+
 </script>
 
 </body>
