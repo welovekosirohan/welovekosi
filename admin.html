@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeLoveKosi Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f2;color:#193d2c;font-family:Arial,sans-serif}
+header{background:#173b2b;color:white;padding:22px;text-align:center}
+header span{color:#d7bd82}
+main{max-width:850px;margin:30px auto;padding:15px}
+.card{background:white;padding:24px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 20px #0001}
+h2{margin-top:0}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd8ce;border-radius:8px;font-size:15px}
+button{background:#194b35;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-weight:bold;margin-top:15px}
+button.delete{background:#a33b3b;margin-left:10px}
+.client{border:1px solid #ddd;padding:15px;border-radius:9px;margin-top:12px}
+small{color:#6b786f}
+footer{text-align:center;padding:25px;color:#6b786f}
+</style>
+</head>
+<body>
+
+<header>
+<h2>WeLove<span>Kosi</span></h2>
+<p>Wedding Invitation Admin Dashboard</p>
+</header>
+
+<main>
+<section class="card">
+<h2>✨ Add New Wedding Client</h2>
+
+<form id="clientForm">
+
+<label>Groom Name</label>
+<input id="groom" required placeholder="Groom name">
+
+<label>Bride Name</label>
+<input id="bride" required placeholder="Bride name">
+
+<label>Wedding Date</label>
+<input id="date" type="date" required>
+
+<label>Contact Number</label>
+<input id="phone" placeholder="Mobile number">
+
+<label>Wedding Venue</label>
+<textarea id="venue" rows="2" placeholder="Full wedding address"></textarea>
+
+<label>Wedding Functions</label>
+<textarea id="events" rows="5" placeholder="Enter wedding functions and timings"></textarea>
+
+<button type="submit">Save Client Details</button>
+</form>
+</section>
+
+<section class="card">
+<h2>📋 My Clients</h2>
+<div id="clients">No clients added yet.</div>
+</section>
+</main>
+
+<footer>
+Made with love by WeLoveKosi<br>
+Kosi Kalan, Mathura | 8869099362
+</footer>
+
+<script>
+const form=document.getElementById("clientForm");
+const list=document.getElementById("clients");
+
+function getClients(){
+ try{
+ return JSON.parse(localStorage.getItem("welovekosi_clients")||"[]");
+ }catch(e){return [];}
+}
+
+function showClients(){
+ const clients=getClients();
+ list.innerHTML="";
+
+ if(clients.length===0){
+ list.textContent="No clients added yet.";
+ return;
+ }
+
+ clients.forEach((c,i)=>{
+ const box=document.createElement("div");
+ box.className="client";
+
+ const name=document.createElement("strong");
+ name.textContent=c.groom+" ❤️ "+c.bride;
+
+ const info=document.createElement("p");
+ info.textContent="Wedding: "+c.date+" | "+c.venue;
+
+ const del=document.createElement("button");
+ del.className="delete";
+ del.textContent="Delete";
+ del.onclick=()=>{
+ const data=getClients();
+ data.splice(i,1);
+ localStorage.setItem("welovekosi_clients",JSON.stringify(data));
+ showClients();
+ };
+
+ box.append(name,info,del);
+ list.appendChild(box);
+ });
+}
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const client={
+ groom:document.getElementById("groom").value.trim(),
+ bride:document.getElementById("bride").value.trim(),
+ date:document.getElementById("date").value,
+ phone:document.getElementById("phone").value.trim(),
+ venue:document.getElementById("venue").value.trim(),
+ events:document.getElementById("events").value.trim()
+ };
+
+ const clients=getClients();
+ clients.push(client);
+ localStorage.setItem("welovekosi_clients",JSON.stringify(clients));
+
+ form.reset();
+ showClients();
+ alert("Client details saved in this browser!");
+});
+
+showClients();
+</script>
+</body>
+</html>
