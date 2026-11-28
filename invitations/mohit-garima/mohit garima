@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit & Garima Wedding Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:linear-gradient(135deg,#f8eee5,#fffaf4,#ead9c9);
+color:#56333b;
+font-family:'Cormorant Garamond',serif;
+min-height:100vh;
+padding:25px 12px;
+text-align:center;
+}
+
+.page{
+max-width:600px;
+margin:auto;
+}
+
+.heading{
+letter-spacing:4px;
+font:10px Arial;
+color:#b18a52;
+margin:10px 0 25px;
+}
+
+.card{
+background:#fffaf3;
+padding:12px;
+border:1px solid #b18a52;
+box-shadow:0 20px 50px #67404a25;
+perspective:1500px;
+}
+
+.cover{
+min-height:650px;
+border:1px solid #c9a875;
+outline:1px solid #e0cba9;
+outline-offset:-9px;
+background:radial-gradient(#fffdf9,#f5e6d8);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+padding:30px 15px;
+transition:1.3s;
+}
+
+.cover:before,.cover:after{
+content:"❧";
+position:absolute;
+font-size:65px;
+color:#c5a06a;
+opacity:.6;
+}
+
+.cover:before{top:15px;left:20px}
+.cover:after{bottom:15px;right:20px}
+
+.seal{
+border:1px solid #b18a52;
+border-radius:50%;
+width:65px;
+height:65px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:30px;
+color:#8a4350;
+font-size:23px;
+}
+
+.small{
+font:10px Arial;
+letter-spacing:3px;
+color:#ad8a5c;
+}
+
+h1{
+font:45px 'Playfair Display',serif;
+line-height:1.2;
+margin:25px 0;
+color:#5b2738;
+}
+
+h1 em{
+font:65px 'Great Vibes',cursive;
+color:#b18a52;
+}
+
+.ornament{
+color:#b18a52;
+font-size:25px;
+margin:12px;
+}
+
+.couple{
+font:55px 'Great Vibes',cursive;
+color:#722d40;
+}
+
+.couple span{
+font:22px 'Playfair Display';
+color:#b18a52;
+}
+
+.date{
+letter-spacing:4px;
+font:11px Arial;
+color:#99775d;
+margin:25px;
+}
+
+button{
+background:#692d40;
+color:white;
+border:1px solid #b18a52;
+padding:14px 25px;
+cursor:pointer;
+letter-spacing:2px;
+font:10px Arial;
+transition:.3s;
+}
+
+button:hover{
+background:#a66d5a;
+transform:translateY(-3px);
+}
+
+.inside{
+display:none;
+padding:40px 20px 25px;
+background:#fffaf3;
+border:1px solid #c9a875;
+animation:appear 1s ease;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(25px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.card.open .cover{display:none}
+.card.open .inside{display:block}
+
+.inside h2{
+font:60px 'Great Vibes',cursive;
+color:#702c40;
+margin:18px 0;
+}
+
+.message{
+font-size:21px;
+line-height:1.5;
+margin-bottom:25px;
+}
+
+.datebox{
+border-top:1px solid #d8bd95;
+border-bottom:1px solid #d8bd95;
+padding:20px 5px;
+margin:25px auto;
+max-width:350px;
+}
+
+.day{
+font:65px 'Playfair Display';
+color:#702c40;
+}
+
+.month{
+font:11px Arial;
+letter-spacing:4px;
+color:#ad895b;
+}
+
+.venue{
+margin:25px 0;
+}
+
+.venue h3{
+font:25px 'Playfair Display';
+color:#702c40;
+margin:10px;
+}
+
+.venue p{
+font-size:19px;
+line-height:1.4;
+}
+
+.link{
+display:inline-block;
+margin:15px 5px;
+padding:12px 15px;
+border:1px solid #c8a675;
+color:#702c40;
+text-decoration:none;
+font:10px Arial;
+letter-spacing:1px;
+}
+
+.link:hover{
+background:#702c40;
+color:white;
+}
+
+.family{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin:20px 0;
+}
+
+.family a{
+text-decoration:none;
+color:#702c40;
+border:1px solid #d8bd95;
+padding:12px;
+font:10px Arial;
+}
+
+.blessing{
+font-size:21px;
+font-style:italic;
+margin:25px 0;
+}
+
+.footer{
+border-top:1px solid #eadcc9;
+padding-top:20px;
+margin-top:20px;
+}
+
+.brand{
+display:inline-flex;
+align-items:center;
+gap:8px;
+font:bold 17px Arial;
+color:#702c40;
+text-decoration:none;
+}
+
+.footer p{
+font:11px Arial;
+color:#967d6d;
+margin-top:10px;
+}
+
+@media(max-width:480px){
+.cover{min-height:570px}
+h1{font-size:36px}
+h1 em{font-size:55px}
+.inside h2{font-size:49px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="heading">
+WITH THE BLESSINGS OF OUR FAMILIES
+</div>
+
+<div class="card" id="card">
+
+<!-- FRONT COVER -->
+
+<div class="cover">
+
+<div class="seal">शुभ<br>विवाह</div>
+
+<div class="small">YOU ARE CORDIALLY INVITED</div>
+
+<h1>
+The Wedding<br>
+<em>Celebration</em>
+</h1>
+
+<div class="ornament">❧ ❦ ❧</div>
+
+<div class="couple">
+Mohit <span>&</span> Garima
+</div>
+
+<div class="date">
+18 · JANUARY · 2027
+</div>
+
+<button onclick="openCard()">
+OPEN INVITATION ↗
+</button>
+
+<div class="small" style="margin-top:55px">
+A DAY OF LOVE · FOREVER TOGETHER
+</div>
+
+</div>
+
+<!-- INSIDE INVITATION -->
+
+<div class="inside">
+
+<div class="small">
+✦ THE BEGINNING OF FOREVER ✦
+</div>
+
+<div class="ornament">❧ ❦ ❧</div>
+
+<div class="small">
+TOGETHER WITH OUR FAMILIES
+</div>
+
+<h2>Mohit & Garima</h2>
+
+<div class="message">
+Request the pleasure of your company<br>
+as they begin their beautiful journey together.
+</div>
+
+<div class="datebox">
+
+<div class="month">MONDAY</div>
+
+<div class="day">18</div>
+
+<div class="month">JANUARY · 2027</div>
+
+</div>
+
+<div class="venue">
+
+<div style="font-size:30px;color:#b18a52">⌖</div>
+
+<div class="small">WEDDING VENUE</div>
+
+<h3>Arya Samaj Dharamshala</h3>
+
+<p>
+Arya Nagar, Kosi Kalan,<br>
+Mathura, Uttar Pradesh – 281403
+</p>
+
+<a class="link"
+href="https://maps.app.goo.gl/CkYmtB71Hudtfhyy5?g_st=ac"
+target="_blank">
+VIEW LOCATION ON MAP ↗
+</a>
+
+</div>
+
+<div class="ornament">❧ ❦ ❧</div>
+
+<div class="blessing">
+Your presence and blessings<br>
+will make our celebration complete.
+</div>
+
+<div class="family">
+
+<a href="tel:9997992963">CALL MOHIT'S FAMILY</a>
+
+<a href="tel:8439479624">CALL GARIMA'S FAMILY</a>
+
+</div>
+
+<button onclick="shareInvitation()">
+SHARE INVITATION
+</button>
+
+<div class="footer">
+
+<a class="brand"
+href="https://www.instagram.com/we_love_kosi?cnvx=MTh1bW1rYXVhYmtoNw=="
+target="_blank">
+
+<span style="font-size:25px">◎</span>
+WeLoveKosi
+
+</a>
+
+<p>
+Invitation Crafted by WeLoveKosi
+</p>
+
+<p>
+WhatsApp: 8869099362
+</p>
+
+<a class="link"
+href="https://wa.me/918869099362"
+target="_blank">
+CONTACT WELOVEKOSI
+</a>
+
+</div>
+
+<button onclick="closeCard()" style="margin-top:20px">
+CLOSE INVITATION ↑
+</button>
+
+</div>
+</div>
+</div>
+
+<script>
+
+function openCard(){
+document.getElementById("card").classList.add("open");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeCard(){
+document.getElementById("card").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function shareInvitation(){
+
+const data={
+title:"Mohit & Garima Wedding",
+text:"You are invited to celebrate Mohit & Garima's wedding on 18 January 2027 at Arya Samaj Dharamshala, Kosi Kalan."
+};
+
+if(navigator.share){
+try{
+await navigator.share(data);
+}catch(e){}
+}else{
+try{
+await navigator.clipboard.writeText(data.text);
+alert("Invitation message copied!");
+}catch(e){
+alert(data.text);
+}
+}
+
+}
+
+</script>
+
+</body>
+</html>
